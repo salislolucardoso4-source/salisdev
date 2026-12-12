@@ -154,7 +154,7 @@
 <style>
     .hero-slider-wrapper {
         min-height: 92vh;
-        padding-top: 5.5rem;
+        padding-top: 7.2rem;
         background: radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.08), #0B0F19 65%);
     }
     .hero-slide-item {
@@ -164,7 +164,7 @@
     }
     .hero-progress-track {
         position: absolute;
-        top: 72px;
+        top: 104px;
         left: 0;
         width: 100%;
         height: 3px;

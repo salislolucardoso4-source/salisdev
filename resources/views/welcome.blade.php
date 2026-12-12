@@ -540,8 +540,26 @@
 </head>
 <body x-data="salisdevApp()" @open-ai-chat.window="openChat($event.detail?.prompt)">
 
-    <!-- Sticky Glassmorphic Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark fixed-top cyber-nav py-3">
+    <!-- Sticky Top Utility Bar (Social Media) + Glassmorphic Navbar -->
+    <div class="fixed-top">
+        @if (($siteSettings['show_top_social_links'] ?? '1') === '1')
+        <div class="py-1 border-bottom border-secondary border-opacity-25" style="background: rgba(7, 10, 18, 0.96); backdrop-filter: blur(12px); font-size: 0.76rem;">
+            <div class="container d-flex justify-content-between align-items-center gap-2">
+                <div class="d-flex align-items-center gap-3 text-secondary font-mono">
+                    <span class="d-none d-sm-inline"><i class="fa-solid fa-location-dot text-info me-1"></i>Dili, Timor-Leste</span>
+                    <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '67078743386' }}" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none">
+                        <i class="fa-brands fa-whatsapp text-success me-1"></i>+{{ $siteSettings['whatsapp_number'] ?? '67078743386' }}
+                    </a>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="d-none d-md-inline text-secondary font-mono" style="font-size: 0.7rem;">Follow:</span>
+                    @include('partials.top-social-bar')
+                </div>
+            </div>
+        </div>
+        @endif
+
+        <nav class="navbar navbar-expand-lg navbar-dark cyber-nav py-2">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
                 <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="40" style="width: auto; filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.35));">
@@ -562,8 +580,6 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    @include('partials.top-social-bar')
-
                     <!-- Quad-lingual Switcher with Crisp SVG Flags -->
                     <div class="dropdown">
                         <button class="btn btn-sm btn-cyber-outline dropdown-toggle font-mono d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
@@ -592,7 +608,8 @@
                 </div>
             </div>
         </div>
-    </nav>
+        </nav>
+    </div>
 
     <!-- Interactive Revolution-Style Hero Slider (Swiper.js v11) -->
     @include('partials.hero-slider')
