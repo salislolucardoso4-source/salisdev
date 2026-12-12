@@ -91,11 +91,28 @@
 
     $currentLocale = app()->getLocale();
     $locales = [
-        'en' => 'EN',
-        'tet' => 'TET',
-        'pt' => 'PT',
-        'id' => 'ID',
+        'en' => [
+            'code' => 'EN',
+            'label' => 'English (EN)',
+            'flag' => '<svg width="20" height="14" viewBox="0 0 60 40" class="flex-shrink-0" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#FFF" stroke-width="8"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4.5"/><path d="M30,0 V40 M0,20 H60" stroke="#FFF" stroke-width="12"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="7"/></svg>',
+        ],
+        'tet' => [
+            'code' => 'TET',
+            'label' => 'Tetum (TET)',
+            'flag' => '<svg width="20" height="14" viewBox="0 0 60 40" class="flex-shrink-0" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" aria-hidden="true"><rect width="60" height="40" fill="#DC241F"/><polygon points="0,0 30,20 0,40" fill="#FFC726"/><polygon points="0,0 20,20 0,40" fill="#000000"/><polygon points="7.5,14.5 9.1,18.4 13.3,18.7 10.1,21.4 11.1,25.5 7.5,23.3 3.9,25.5 4.9,21.4 1.7,18.7 5.9,18.4" fill="#FFFFFF" transform="rotate(-18 7.5 20)"/></svg>',
+        ],
+        'pt' => [
+            'code' => 'PT',
+            'label' => 'Português (PT)',
+            'flag' => '<svg width="20" height="14" viewBox="0 0 60 40" class="flex-shrink-0" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" aria-hidden="true"><rect width="24" height="40" fill="#006600"/><rect x="24" width="36" height="40" fill="#FF0000"/><circle cx="24" cy="20" r="7" fill="#FFCC00" stroke="#B8860B" stroke-width="1"/><rect x="21.5" y="17" width="5" height="6" rx="1" fill="#FFFFFF" stroke="#FF0000" stroke-width="1.2"/></svg>',
+        ],
+        'id' => [
+            'code' => 'ID',
+            'label' => 'Bahasa Indonesia (ID)',
+            'flag' => '<svg width="20" height="14" viewBox="0 0 60 40" class="flex-shrink-0" style="border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,0.22);" aria-hidden="true"><rect width="60" height="20" fill="#CE1126"/><rect y="20" width="60" height="20" fill="#FFFFFF"/></svg>',
+        ],
     ];
+    $activeLocale = $locales[$currentLocale] ?? $locales['en'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', $currentLocale) }}" class="dark">
@@ -530,16 +547,21 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
-                    <!-- Quad-lingual Switcher -->
+                    <!-- Quad-lingual Switcher with Crisp SVG Flags -->
                     <div class="dropdown">
-                        <button class="btn btn-sm btn-cyber-outline dropdown-toggle font-mono" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            <i class="fa-solid fa-globe me-1 text-info"></i>{{ $locales[$currentLocale] ?? 'EN' }}
+                        <button class="btn btn-sm btn-cyber-outline dropdown-toggle font-mono d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {!! $activeLocale['flag'] !!}
+                            <span>{{ $activeLocale['code'] }}</span>
                         </button>
                         <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark border-secondary">
-                            <li><a class="dropdown-item {{ $currentLocale === 'en' ? 'active' : '' }}" href="{{ url('/lang/en') }}">🇬🇧 English (EN)</a></li>
-                            <li><a class="dropdown-item {{ $currentLocale === 'tet' ? 'active' : '' }}" href="{{ url('/lang/tet') }}">🇹🇱 Tetum (TET)</a></li>
-                            <li><a class="dropdown-item {{ $currentLocale === 'pt' ? 'active' : '' }}" href="{{ url('/lang/pt') }}">🇵🇹 Português (PT)</a></li>
-                            <li><a class="dropdown-item {{ $currentLocale === 'id' ? 'active' : '' }}" href="{{ url('/lang/id') }}">🇮🇩 Bahasa Indonesia (ID)</a></li>
+                            @foreach ($locales as $locKey => $locItem)
+                                <li>
+                                    <a class="dropdown-item d-flex align-items-center gap-2 {{ $currentLocale === $locKey ? 'active' : '' }}" href="{{ url('/lang/' . $locKey) }}">
+                                        {!! $locItem['flag'] !!}
+                                        <span>{{ $locItem['label'] }}</span>
+                                    </a>
+                                </li>
+                            @endforeach
                         </ul>
                     </div>
 
