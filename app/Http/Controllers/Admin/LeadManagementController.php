@@ -20,7 +20,7 @@ class LeadManagementController extends Controller
     public function updateLeadStatus(Request $request, ChatLead $lead): RedirectResponse
     {
         $validated = $request->validate([
-            'status' => ['required', 'in:new,contacted,closed'],
+            'status' => ['required', 'in:new,in_discussion,proposal_sent,contacted,won,closed'],
         ]);
 
         $lead->update($validated);

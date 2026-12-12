@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Http\Middleware\SetLocale;
-use App\Models\BlogPost;
 use App\Models\ContactMessage;
-use App\Models\Portfolio;
+use App\Models\SiteSetting;
+use App\Services\PortfolioService;
+use App\Services\SeoService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -13,20 +14,29 @@ use Illuminate\View\View;
 
 class HomeController extends Controller
 {
+    public function __construct(
+        protected PortfolioService $portfolioService,
+        protected SeoService $seoService,
+    ) {}
+
     public function index(): View
     {
-        $portfolios = Portfolio::orderBy('sort_order')
-            ->orderByDesc('is_featured')
-            ->get();
+        $data = $this->portfolioService->getHomepageData();
+        $settings = SiteSetting::allCached();
+        $seo = $this->seoService->getMeta();
 
-        $latestPosts = BlogPost::with('category')
-            ->where('is_published', true)
-            ->orderByDesc('published_at')
-            ->orderByDesc('id')
-            ->take(3)
-            ->get();
+        return view('welcome', array_merge($data, [
+            'settings' => $settings,
+            'seo' => $seo,
+        ]));
+    }
 
-        return view('welcome', compact('portfolios', 'latestPosts'));
+    public function cv(): View
+    {
+        $data = $this->portfolioService->getHomepageData();
+        $settings = SiteSetting::allCached();
+
+        return view('cv', array_merge($data, ['settings' => $settings]));
     }
 
     public function switchLocale(string $locale): RedirectResponse

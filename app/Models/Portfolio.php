@@ -17,16 +17,26 @@ class Portfolio extends Model
         'challenge',
         'solution',
         'tech_stack',
+        'impact_metrics',
         'thumbnail',
+        'architecture_diagram',
         'live_url',
         'github_url',
         'is_featured',
         'sort_order',
+        'views',
     ];
 
     protected $casts = [
         'tech_stack' => 'array',
+        'impact_metrics' => 'array',
         'is_featured' => 'boolean',
         'sort_order' => 'integer',
+        'views' => 'integer',
     ];
+
+    public function images(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PortfolioImage::class)->orderBy('sort_order');
+    }
 }

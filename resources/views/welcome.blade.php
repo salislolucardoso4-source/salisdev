@@ -82,12 +82,25 @@
             'challenge' => $p->challenge,
             'solution' => $p->solution,
             'tech_stack' => is_array($p->tech_stack) ? $p->tech_stack : [],
+            'impact_metrics' => is_array($p->impact_metrics) ? $p->impact_metrics : [],
             'thumbnail' => $p->thumbnail ? asset('storage/' . ltrim($p->thumbnail, '/')) : null,
+            'architecture_diagram' => $p->architecture_diagram ? asset('storage/' . ltrim($p->architecture_diagram, '/')) : null,
+            'gallery' => $p->relationLoaded('images') ? $p->images->map(fn ($img) => [
+                'url' => asset('storage/' . ltrim($img->image_path, '/')),
+                'caption' => $img->caption,
+            ])->values()->all() : [],
             'live_url' => $p->live_url,
             'github_url' => $p->github_url,
             'is_featured' => (bool) $p->is_featured,
         ])->values()->all()
         : $defaultPortfolios;
+
+    $siteSettings = $settings ?? [];
+    $showPricing = ($siteSettings['section_show_pricing'] ?? '1') === '1';
+    $showPartners = ($siteSettings['section_show_partners'] ?? '1') === '1';
+    $showTestimonials = ($siteSettings['section_show_testimonials'] ?? '1') === '1';
+    $showBlog = ($siteSettings['section_show_blog'] ?? '1') === '1';
+    $systemStatus = $siteSettings['system_status_text'] ?? 'All Systems & APIs Operational';
 
     $currentLocale = app()->getLocale();
     $locales = [
@@ -880,10 +893,13 @@
                     <p class="small mb-0">Dili, Timor-Leste • GitHub: <span class="font-mono text-info">salislolucardoso4-source</span> • Direct WhatsApp: <span class="font-mono text-info">+670 7874 3386</span></p>
                 </div>
                 <div class="d-flex flex-wrap gap-2">
-                    <a href="https://github.com/salislolucardoso4-source" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-outline">
+                    <a href="{{ route('cv') }}" class="btn btn-cyber">
+                        <i class="fa-solid fa-file-pdf me-2"></i>Download CV / Profile
+                    </a>
+                    <a href="{{ $siteSettings['github_url'] ?? 'https://github.com/salislolucardoso4-source' }}" target="_blank" rel="noopener noreferrer" class="btn btn-cyber-outline">
                         <i class="fa-brands fa-github me-2"></i>GitHub Profile
                     </a>
-                    <a href="https://wa.me/67078743386?text=Hello%20Salistiao%2C%20I%20visited%20salisdev.com%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-success">
+                    <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '67078743386' }}?text=Hello%20Salistiao%2C%20I%20visited%20salisdev.com%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-success">
                         <i class="fa-brands fa-whatsapp me-2"></i>+670 7874 3386
                     </a>
                 </div>
@@ -891,10 +907,165 @@
         </div>
     </section>
 
+    @if ($showPricing)
+    <div class="section-divider"></div>
+
+    <!-- Live Service & Engagement Models -->
+    <section id="engagement" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="eyebrow mb-3">Engagement Models</div>
+                <h2 class="display-6 fw-bold mb-3">Flexible Services & Advisory Tiers</h2>
+                <p class="mx-auto" style="max-width: 640px;">Transparent engineering engagement models tailored for startups, cooperatives, and government/enterprise institutions.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="cyber-card h-100 p-4 d-flex flex-column">
+                        <div class="font-mono small text-info mb-2">01 / TURNKEY DELIVERY</div>
+                        <h3 class="h4 fw-bold mb-2">Project-Based Development</h3>
+                        <p class="small mb-4">End-to-end architecture and delivery for Android & iOS apps, Laravel platforms, and custom Gemini AI assistants.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                            <li><i class="fa-solid fa-check text-info me-2"></i>System Architecture & UI/UX Blueprint</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Mobile (Flutter/Kotlin/Swift) & Web API</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>cPanel / Cloud Deployment & Handover</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>30-Day Post-Launch Stability Support</li>
+                        </ul>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-cyber" @click="requestProposal('Project-Based Development')">
+                                <i class="fa-solid fa-file-signature me-2"></i>Request Proposal
+                            </button>
+                            <button type="button" class="btn btn-cyber-outline btn-sm" @click="openChat('I want to consult about Project-Based Development for a mobile/web/AI project.')">
+                                <i class="fa-solid fa-robot me-1 text-info"></i>Consult via AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="cyber-card h-100 p-4 d-flex flex-column" style="border-color: rgba(6, 182, 212, 0.55); box-shadow: 0 0 30px rgba(6, 182, 212, 0.14);">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="font-mono small text-info">02 / INFRASTRUCTURE & SEC</span>
+                            <span class="badge bg-info text-dark font-mono">POPULAR</span>
+                        </div>
+                        <h3 class="h4 fw-bold mb-2">Enterprise Network & Security Audit</h3>
+                        <p class="small mb-4">Comprehensive MikroTik/Cisco architecture overhaul, ZKTeco IoT isolation, and OWASP Top 10 web penetration testing.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                            <li><i class="fa-solid fa-check text-info me-2"></i>MikroTik / Cisco VLAN & Dual-WAN Failover</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>OWASP Vulnerability & Penetration Report</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Linux / cPanel / aaPanel & WAF Hardening</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>ZKTeco Biometric LAN-to-Web Integration</li>
+                        </ul>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-cyber" @click="requestProposal('Enterprise Network & Security Audit')">
+                                <i class="fa-solid fa-shield-halved me-2"></i>Request Security Audit
+                            </button>
+                            <button type="button" class="btn btn-cyber-outline btn-sm" @click="openChat('Tell me about your Enterprise Network & Security Audit service.')">
+                                <i class="fa-solid fa-robot me-1 text-info"></i>Consult via AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="cyber-card h-100 p-4 d-flex flex-column">
+                        <div class="font-mono small text-info mb-2">03 / ONGOING PARTNER</div>
+                        <h3 class="h4 fw-bold mb-2">Dedicated Technical Retainer</h3>
+                        <p class="small mb-4">Priority fractional CTO, DevSecOps monitoring, AI workflow optimization, and on-call engineering advisory.</p>
+                        <ul class="list-unstyled small d-flex flex-column gap-2 mb-4 flex-grow-1">
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Priority WhatsApp & Remote SLA Support</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Monthly Server Patching & Backup Audits</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Continuous Feature & AI Prompt Tuning</li>
+                            <li><i class="fa-solid fa-check text-info me-2"></i>Executive Architecture Reviews</li>
+                        </ul>
+                        <div class="d-grid gap-2">
+                            <button type="button" class="btn btn-cyber" @click="requestProposal('Dedicated Technical Retainer / Advisory')">
+                                <i class="fa-solid fa-handshake me-2"></i>Request Retainer
+                            </button>
+                            <button type="button" class="btn btn-cyber-outline btn-sm" @click="openChat('How does your Dedicated Technical Retainer / Advisory work?')">
+                                <i class="fa-solid fa-robot me-1 text-info"></i>Consult via AI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    @endif
+
+    @if ($showPartners && isset($partners) && $partners->isNotEmpty())
+    <div class="section-divider"></div>
+
+    <!-- Clients, Institutions & Strategic Partners -->
+    <section id="partners" class="py-5">
+        <div class="container">
+            <div class="text-center mb-4">
+                <div class="font-mono small text-info text-uppercase tracking-wider">Trusted Collaborations & Strategic Partners</div>
+            </div>
+            <div class="row g-3 justify-content-center align-items-center">
+                @foreach ($partners as $partner)
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <a href="{{ $partner->website_url ?: '#contact' }}" target="{{ $partner->website_url ? '_blank' : '_self' }}" rel="noopener noreferrer"
+                           class="cyber-card p-3 text-center d-block text-decoration-none h-100"
+                           style="opacity: 0.82; transition: all 0.25s ease;"
+                           onmouseover="this.style.opacity='1'" onmouseout="this.style.opacity='0.82'">
+                            @if ($partner->logo_path)
+                                <img src="{{ asset('storage/' . ltrim($partner->logo_path, '/')) }}" alt="{{ $partner->name }}" loading="lazy" style="max-height: 36px; width: auto;" class="mb-2">
+                            @else
+                                <div class="fw-bold text-white small">{{ $partner->name }}</div>
+                            @endif
+                            @if ($partner->category)
+                                <div class="font-mono text-secondary" style="font-size: 0.66rem;">{{ $partner->category }}</div>
+                            @endif
+                        </a>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
+    @if ($showTestimonials && isset($testimonials) && $testimonials->isNotEmpty())
+    <div class="section-divider"></div>
+
+    <!-- Verified Testimonials & Endorsements -->
+    <section id="testimonials" class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="eyebrow mb-3">Verified Endorsements</div>
+                <h2 class="display-6 fw-bold mb-3">What Partners & Clients Say</h2>
+            </div>
+            <div class="row g-4">
+                @foreach ($testimonials as $t)
+                    <div class="col-md-6 col-lg-4">
+                        <div class="cyber-card h-100 p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <div class="text-warning small">
+                                    @for ($i = 0; $i < $t->rating; $i++)
+                                        <i class="fa-solid fa-star"></i>
+                                    @endfor
+                                </div>
+                                @if ($t->project_tag)
+                                    <span class="tech-badge">{{ $t->project_tag }}</span>
+                                @endif
+                            </div>
+                            <p class="small text-light fst-italic flex-grow-1 mb-4">"{{ $t->quote }}"</p>
+                            <div class="pt-3 border-top border-secondary border-opacity-25">
+                                <div class="fw-bold text-white small">{{ $t->client_name }}</div>
+                                <div class="small text-info">{{ $t->role }} • {{ $t->organization }}</div>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+    @endif
+
     <div class="section-divider"></div>
 
     <!-- Latest Blog & Technical Insights -->
-    @if (isset($latestPosts) && $latestPosts->isNotEmpty())
+    @if ($showBlog && isset($latestPosts) && $latestPosts->isNotEmpty())
     <section id="blog" class="section-padding">
         <div class="container">
             <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
@@ -1028,21 +1199,61 @@
         </div>
     </section>
 
-    <!-- Footer -->
+    <!-- Footer with Security & Trust Indicators -->
     <footer class="py-4 border-top border-secondary border-opacity-25">
-        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
-            <div class="d-flex align-items-center gap-2">
+        <div class="container d-flex flex-column flex-lg-row justify-content-between align-items-center gap-3 small">
+            <div class="d-flex align-items-center gap-2 flex-wrap justify-content-center">
                 <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="26" style="width: auto;">
                 <span class="fw-bold text-white">Salis<span class="text-info">Dev</span></span>
                 <span class="ms-1">&copy; {{ date('Y') }} Salistiao Alfaya Cardoso. {{ __('messages.footer_rights') }}</span>
             </div>
-            <div class="d-flex align-items-center gap-3">
-                <a href="https://github.com/salislolucardoso4-source" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none"><i class="fa-brands fa-github me-1"></i>GitHub</a>
-                <a href="https://wa.me/67078743386" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none"><i class="fa-brands fa-whatsapp me-1"></i>WhatsApp</a>
+
+            <!-- Live System Status Indicator -->
+            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill font-mono"
+                 style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399; font-size: 0.74rem;">
+                <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #10B981; box-shadow: 0 0 8px #10B981;"></span>
+                {{ $systemStatus }}
+            </div>
+
+            <div class="d-flex align-items-center gap-3 flex-wrap justify-content-center">
+                <a href="{{ route('cv') }}" class="text-secondary text-decoration-none"><i class="fa-solid fa-file-pdf me-1"></i>CV</a>
+                <a href="javascript:void(0)" @click="showSecurityModal = true" class="text-secondary text-decoration-none"><i class="fa-solid fa-shield-halved me-1"></i>Security</a>
+                <a href="{{ $siteSettings['github_url'] ?? 'https://github.com/salislolucardoso4-source' }}" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none"><i class="fa-brands fa-github me-1"></i>GitHub</a>
+                <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '67078743386' }}" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none"><i class="fa-brands fa-whatsapp me-1"></i>WhatsApp</a>
                 <a href="{{ url('/admin') }}" class="text-secondary text-decoration-none"><i class="fa-solid fa-lock me-1"></i>Admin</a>
             </div>
         </div>
     </footer>
+
+    <!-- Privacy-First Notice Banner -->
+    <div x-show="showPrivacyNotice" x-cloak class="position-fixed bottom-0 start-0 m-3 p-3 rounded-3 shadow-lg"
+         style="z-index: 1040; max-width: 360px; background: rgba(17, 24, 39, 0.96); border: 1px solid rgba(6, 182, 212, 0.35);">
+        <div class="d-flex align-items-start gap-2 small">
+            <i class="fa-solid fa-user-shield text-info mt-1"></i>
+            <div>
+                <div class="fw-semibold text-white mb-1">Privacy-First Experience</div>
+                <p class="mb-2 text-secondary" style="font-size: 0.78rem;">This site uses essential session cookies for language selection and CSRF security only—no third-party ad trackers.</p>
+                <button type="button" class="btn btn-sm btn-cyber-outline py-0 px-2" @click="dismissPrivacy()">Got it</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Security & PGP Disclosure Modal -->
+    <div x-show="showSecurityModal" x-cloak class="cyber-modal-backdrop" @click.self="showSecurityModal = false" @keydown.escape.window="showSecurityModal = false">
+        <div class="cyber-modal p-4 p-md-5" style="max-width: 560px;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 fw-bold mb-0"><i class="fa-solid fa-shield-halved text-info me-2"></i>Responsible Security Disclosure</h3>
+                <button type="button" class="btn btn-sm btn-outline-secondary rounded-circle" @click="showSecurityModal = false"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p class="small text-light">Salisdev adheres to OWASP Top 10 best practices, strict CSRF protection, server-side secret isolation, and rate-limited APIs. If you discover a security vulnerability on <code>salisdev.com</code> or any managed platform, please report it responsibly:</p>
+            <div class="p-3 rounded-3 font-mono small mb-3" style="background: #0B0F19; border: 1px solid rgba(6, 182, 212, 0.25);">
+                <div><strong>Security Contact:</strong> {{ $siteSettings['contact_email'] ?? 'admin@salisdev.com' }}</div>
+                <div><strong>Direct Escalation:</strong> +{{ $siteSettings['whatsapp_number'] ?? '67078743386' }}</div>
+                <div><strong>Response SLA:</strong> &lt; 24 hours</div>
+            </div>
+            <button type="button" class="btn btn-cyber btn-sm" @click="showSecurityModal = false">Close</button>
+        </div>
+    </div>
 
     <!-- Case Study Modal -->
     <div x-show="selectedProject" x-cloak class="cyber-modal-backdrop" @click.self="selectedProject = null" @keydown.escape.window="selectedProject = null">
@@ -1072,6 +1283,45 @@
                     <h4 class="h6 font-mono text-info text-uppercase mb-2"><i class="fa-solid fa-diagram-project me-2"></i>{{ __('messages.modal_solution') }}</h4>
                     <p class="small mb-0 text-light" x-text="selectedProject?.solution"></p>
                 </div>
+
+                <!-- Impact Metrics & Interactive Architecture Viewer -->
+                <template x-if="selectedProject?.impact_metrics && selectedProject.impact_metrics.length > 0">
+                    <div>
+                        <h4 class="h6 font-mono text-info text-uppercase mb-2"><i class="fa-solid fa-chart-line me-2"></i>Verified Impact & Performance Metrics</h4>
+                        <div class="row g-2">
+                            <template x-for="(metric, mIdx) in selectedProject.impact_metrics" :key="mIdx">
+                                <div class="col-4">
+                                    <div class="p-3 rounded-3 text-center h-100" style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.28);">
+                                        <div class="fs-5 fw-bold text-info font-mono" x-text="metric.value"></div>
+                                        <div class="small text-secondary" style="font-size: 0.72rem;" x-text="metric.label"></div>
+                                    </div>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+
+                <template x-if="selectedProject?.architecture_diagram">
+                    <div>
+                        <h4 class="h6 font-mono text-info text-uppercase mb-2"><i class="fa-solid fa-sitemap me-2"></i>System / Network Architecture Diagram</h4>
+                        <img :src="selectedProject.architecture_diagram" :alt="selectedProject.title + ' Architecture'" loading="lazy" class="img-fluid rounded-3 border border-info border-opacity-25 w-100">
+                    </div>
+                </template>
+
+                <template x-if="selectedProject?.gallery && selectedProject.gallery.length > 0">
+                    <div>
+                        <h4 class="h6 font-mono text-info text-uppercase mb-2"><i class="fa-solid fa-images me-2"></i>Project Gallery</h4>
+                        <div class="row g-2">
+                            <template x-for="(gImg, gIdx) in selectedProject.gallery" :key="gIdx">
+                                <div class="col-6 col-md-4">
+                                    <a :href="gImg.url" target="_blank" rel="noopener noreferrer">
+                                        <img :src="gImg.url" :alt="gImg.caption || selectedProject.title" loading="lazy" class="img-fluid rounded-3 border border-secondary border-opacity-25 w-100" style="height: 110px; object-fit: cover;">
+                                    </a>
+                                </div>
+                            </template>
+                        </div>
+                    </div>
+                </template>
 
                 <div>
                     <h4 class="h6 font-mono text-info text-uppercase mb-2">{{ __('messages.modal_tech') }}</h4>
@@ -1196,6 +1446,18 @@
                 portfolios: initialPortfolios,
                 activeCategory: 'all',
                 selectedProject: null,
+                showSecurityModal: false,
+                showPrivacyNotice: !localStorage.getItem('salisdev_privacy_ok'),
+
+                dismissPrivacy() {
+                    this.showPrivacyNotice = false;
+                    localStorage.setItem('salisdev_privacy_ok', '1');
+                },
+
+                requestProposal(tierName) {
+                    this.contactForm.subject = 'Proposal Request: ' + tierName;
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                },
 
                 // Contact Form
                 contactForm: { name: '', email: '', subject: '', message: '' },
@@ -1246,6 +1508,12 @@
 
                 openCaseStudy(project) {
                     this.selectedProject = project;
+                    if (project?.id) {
+                        fetch('/api/portfolios/' + project.id + '/view', {
+                            method: 'POST',
+                            headers: { 'X-CSRF-TOKEN': csrfToken, 'Accept': 'application/json' }
+                        }).catch(() => {});
+                    }
                 },
 
                 openChat(initialPrompt = null) {

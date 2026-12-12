@@ -13,6 +13,8 @@ class BlogPost extends Model
     protected $fillable = [
         'blog_category_id',
         'title',
+        'meta_title',
+        'meta_description',
         'slug',
         'excerpt',
         'content',

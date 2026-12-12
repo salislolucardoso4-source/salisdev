@@ -61,6 +61,24 @@
                     <label class="form-label small">Thumbnail Image (Optional)</label>
                     <input type="file" name="thumbnail" accept="image/*" class="form-control bg-dark border-secondary text-white">
                 </div>
+                <div class="col-md-6">
+                    <label class="form-label small">Impact Metrics (one per line: <code>Label: Value</code>)</label>
+                    @php
+                        $metricsText = '';
+                        if (is_array($portfolio->impact_metrics)) {
+                            $metricsText = collect($portfolio->impact_metrics)->map(fn ($m) => ($m['label'] ?? '') . ': ' . ($m['value'] ?? ''))->implode("\n");
+                        }
+                    @endphp
+                    <textarea name="impact_metrics_lines" rows="3" class="form-control bg-dark border-secondary text-white font-mono small" placeholder="API Uptime: 99.95%&#10;Latency: < 250ms&#10;Security Grade: A+">{{ old('impact_metrics_lines', $metricsText) }}</textarea>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Architecture Diagram (Optional)</label>
+                    <input type="file" name="architecture_diagram" accept="image/*" class="form-control bg-dark border-secondary text-white">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label small">Gallery Screenshots (Multiple)</label>
+                    <input type="file" name="gallery[]" multiple accept="image/*" class="form-control bg-dark border-secondary text-white">
+                </div>
             </div>
 
             <div class="mt-4 d-flex gap-2">

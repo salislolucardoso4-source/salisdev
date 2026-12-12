@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\AuditService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -28,6 +29,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            AuditService::record('admin.login', 'User', Auth::id(), ['email' => $credentials['email']]);
             return redirect()->intended(route('admin.dashboard'));
         }
 
@@ -38,6 +40,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        AuditService::record('admin.logout', 'User', Auth::id());
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();

@@ -128,6 +128,9 @@ class DatabaseSeeder extends Seeder
             AiKnowledgeBase::updateOrCreate(['topic' => $kb['topic']], $kb);
         }
 
-        $this->call(BlogSeeder::class);
+        $this->call([
+            BlogSeeder::class,
+            EnterpriseUpgradeSeeder::class,
+        ]);
     }
 }
