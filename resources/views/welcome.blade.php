@@ -82,6 +82,7 @@
             'challenge' => $p->challenge,
             'solution' => $p->solution,
             'tech_stack' => is_array($p->tech_stack) ? $p->tech_stack : [],
+            'pillars' => is_array($p->pillars) ? $p->pillars : [],
             'impact_metrics' => is_array($p->impact_metrics) ? $p->impact_metrics : [],
             'thumbnail' => $p->thumbnail ? asset('storage/' . ltrim($p->thumbnail, '/')) : null,
             'architecture_diagram' => $p->architecture_diagram ? asset('storage/' . ltrim($p->architecture_diagram, '/')) : null,
@@ -616,74 +617,8 @@
 
     <div class="section-divider"></div>
 
-    <!-- Core Expertise (4-Column Grid) -->
-    <section id="expertise" class="section-padding">
-        <div class="container">
-            <div class="text-center mb-5">
-                <div class="eyebrow mb-3">{{ __('messages.expertise_eyebrow') }}</div>
-                <h2 class="display-6 fw-bold mb-3">{{ __('messages.expertise_title') }}</h2>
-                <p class="mx-auto" style="max-width: 640px;">{{ __('messages.expertise_subtitle') }}</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-6 col-xl-3">
-                    <div class="cyber-card h-100 p-4">
-                        <div class="expertise-icon mb-4"><i class="fa-solid fa-mobile-screen-button"></i></div>
-                        <h3 class="h5 fw-bold mb-3">{{ __('messages.exp_mobile_title') }}</h3>
-                        <p class="small mb-3">{{ __('messages.exp_mobile_desc') }}</p>
-                        <div class="d-flex flex-wrap gap-1 mt-auto">
-                            <span class="tech-badge">Flutter</span>
-                            <span class="tech-badge">Kotlin</span>
-                            <span class="tech-badge">Swift</span>
-                            <span class="tech-badge">REST API</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3">
-                    <div class="cyber-card h-100 p-4">
-                        <div class="expertise-icon mb-4"><i class="fa-solid fa-brain"></i></div>
-                        <h3 class="h5 fw-bold mb-3">{{ __('messages.exp_ai_title') }}</h3>
-                        <p class="small mb-3">{{ __('messages.exp_ai_desc') }}</p>
-                        <div class="d-flex flex-wrap gap-1 mt-auto">
-                            <span class="tech-badge">Gemini API</span>
-                            <span class="tech-badge">RAG</span>
-                            <span class="tech-badge">Automation</span>
-                            <span class="tech-badge">Python</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3">
-                    <div class="cyber-card h-100 p-4">
-                        <div class="expertise-icon mb-4"><i class="fa-solid fa-network-wired"></i></div>
-                        <h3 class="h5 fw-bold mb-3">{{ __('messages.exp_net_title') }}</h3>
-                        <p class="small mb-3">{{ __('messages.exp_net_desc') }}</p>
-                        <div class="d-flex flex-wrap gap-1 mt-auto">
-                            <span class="tech-badge">MikroTik</span>
-                            <span class="tech-badge">Cisco</span>
-                            <span class="tech-badge">VLANs</span>
-                            <span class="tech-badge">ZKTeco IoT</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-xl-3">
-                    <div class="cyber-card h-100 p-4">
-                        <div class="expertise-icon mb-4"><i class="fa-solid fa-shield-halved"></i></div>
-                        <h3 class="h5 fw-bold mb-3">{{ __('messages.exp_sec_title') }}</h3>
-                        <p class="small mb-3">{{ __('messages.exp_sec_desc') }}</p>
-                        <div class="d-flex flex-wrap gap-1 mt-auto">
-                            <span class="tech-badge">OWASP</span>
-                            <span class="tech-badge">Linux</span>
-                            <span class="tech-badge">Docker</span>
-                            <span class="tech-badge">SSL / WAF</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <!-- 3 Interconnected Core Areas: Build -> Run -> Secure -->
+    @include('partials.service-ecosystem')
 
     <div class="section-divider"></div>
 
@@ -740,6 +675,13 @@
                             </div>
 
                             <div class="p-4 d-flex flex-column flex-grow-1">
+                                <template x-if="project.pillars && project.pillars.length > 0">
+                                    <div class="d-flex flex-wrap gap-1 mb-2">
+                                        <template x-for="pl in project.pillars" :key="pl">
+                                            <span class="badge font-mono" style="font-size: 0.64rem; background: rgba(59, 130, 246, 0.16); color: #93C5FD; border: 1px solid rgba(59, 130, 246, 0.35);" x-text="pl"></span>
+                                        </template>
+                                    </div>
+                                </template>
                                 <h3 class="h5 fw-bold mb-2" x-text="project.title"></h3>
                                 <p class="small mb-3 flex-grow-1" x-text="project.summary"></p>
 

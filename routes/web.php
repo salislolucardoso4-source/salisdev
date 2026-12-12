@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\LeadManagementController;
 use App\Http\Controllers\Admin\MediaAuditController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\Admin\ServicePillarController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\BlogController;
@@ -41,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/sliders/{slider}/toggle', [HeroSliderController::class, 'toggle'])->name('sliders.toggle');
         Route::patch('/sliders/{slider}/move', [HeroSliderController::class, 'move'])->name('sliders.move');
 
+        Route::resource('services', ServicePillarController::class)->except(['show']);
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('blog-categories', BlogCategoryController::class)->except(['show']);
         Route::resource('blog-posts', BlogPostController::class)->except(['show']);

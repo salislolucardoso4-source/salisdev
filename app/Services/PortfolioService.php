@@ -6,6 +6,7 @@ use App\Models\BlogPost;
 use App\Models\HeroSlider;
 use App\Models\Partner;
 use App\Models\Portfolio;
+use App\Models\ServicePillar;
 use App\Models\Testimonial;
 use Illuminate\Support\Facades\Cache;
 
@@ -35,6 +36,7 @@ class PortfolioService
                 'testimonials' => Testimonial::where('is_active', true)
                     ->orderBy('sort_order')
                     ->get(),
+                'servicePillars' => ServicePillar::active()->get(),
             ];
         });
 

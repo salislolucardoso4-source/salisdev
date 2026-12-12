@@ -33,6 +33,7 @@ class PortfolioController extends Controller
         $data = $this->validatePortfolio($request);
         $data['slug'] = $this->uniqueSlug($data['title']);
         $data['tech_stack'] = $this->parseTechStack($request->input('tech_stack_csv', ''));
+        $data['pillars'] = array_values(array_intersect($request->input('pillars', []), ['BUILD', 'RUN', 'SECURE']));
         $data['impact_metrics'] = $this->parseImpactMetrics($request->input('impact_metrics_lines', ''));
         $data['is_featured'] = $request->boolean('is_featured');
 
@@ -62,6 +63,7 @@ class PortfolioController extends Controller
     {
         $data = $this->validatePortfolio($request);
         $data['tech_stack'] = $this->parseTechStack($request->input('tech_stack_csv', ''));
+        $data['pillars'] = array_values(array_intersect($request->input('pillars', []), ['BUILD', 'RUN', 'SECURE']));
         $data['impact_metrics'] = $this->parseImpactMetrics($request->input('impact_metrics_lines', ''));
         $data['is_featured'] = $request->boolean('is_featured');
 

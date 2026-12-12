@@ -17,6 +17,7 @@ class Portfolio extends Model
         'challenge',
         'solution',
         'tech_stack',
+        'pillars',
         'impact_metrics',
         'thumbnail',
         'architecture_diagram',
@@ -29,6 +30,7 @@ class Portfolio extends Model
 
     protected $casts = [
         'tech_stack' => 'array',
+        'pillars' => 'array',
         'impact_metrics' => 'array',
         'is_featured' => 'boolean',
         'sort_order' => 'integer',

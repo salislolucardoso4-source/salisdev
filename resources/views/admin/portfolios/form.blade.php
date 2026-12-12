@@ -49,6 +49,18 @@
                         <label class="form-check-label small" for="is_featured">Featured Project</label>
                     </div>
                 </div>
+                <div class="col-12">
+                    <label class="form-label small d-block">Ecosystem Pillars (Build • Run • Secure)</label>
+                    @php $selectedPillars = old('pillars', is_array($portfolio->pillars) ? $portfolio->pillars : []); @endphp
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach (['BUILD' => 'BUILD (AI Software)', 'RUN' => 'RUN (Automation & Network)', 'SECURE' => 'SECURE (Cybersecurity)'] as $pKey => $pLabel)
+                            <div class="form-check">
+                                <input type="checkbox" name="pillars[]" value="{{ $pKey }}" id="pillar_{{ $pKey }}" class="form-check-input" {{ in_array($pKey, $selectedPillars, true) ? 'checked' : '' }}>
+                                <label class="form-check-label small" for="pillar_{{ $pKey }}">{{ $pLabel }}</label>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
                 <div class="col-md-4">
                     <label class="form-label small">Live Demo URL</label>
                     <input type="url" name="live_url" value="{{ old('live_url', $portfolio->live_url) }}" class="form-control bg-dark border-secondary text-white">

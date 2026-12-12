@@ -132,6 +132,7 @@ class DatabaseSeeder extends Seeder
             BlogSeeder::class,
             EnterpriseUpgradeSeeder::class,
             HeroSliderSeeder::class,
+            ServicePillarSeeder::class,
             DummyContentSeeder::class,
         ]);
     }
