@@ -134,6 +134,7 @@ class DatabaseSeeder extends Seeder
             HeroSliderSeeder::class,
             ServicePillarSeeder::class,
             DummyContentSeeder::class,
+            CvSeeder::class,
         ]);
     }
 }

@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController;
+use App\Http\Controllers\Admin\CvController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HeroSliderController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
@@ -49,6 +50,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('blog-posts', BlogPostController::class)->except(['show']);
         Route::resource('partners', PartnerController::class)->except(['show']);
         Route::resource('testimonials', TestimonialController::class)->except(['show']);
+        Route::post('/cv/profile', [CvController::class, 'updateProfile'])->name('cv.profile.update');
+        Route::resource('cv', CvController::class)->except(['show']);
         Route::resource('knowledge', KnowledgeBaseController::class)->except(['show']);
 
         Route::get('/chat-logs', [MediaAuditController::class, 'chatLogs'])->name('chat-logs.index');

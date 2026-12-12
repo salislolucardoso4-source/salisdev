@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Middleware\SetLocale;
 use App\Models\ContactMessage;
+use App\Models\CvEntry;
+use App\Models\CvProfile;
 use App\Models\SiteSetting;
 use App\Services\PortfolioService;
 use App\Services\SeoService;
@@ -35,8 +37,14 @@ class HomeController extends Controller
     {
         $data = $this->portfolioService->getHomepageData();
         $settings = SiteSetting::allCached();
+        $cvProfile = CvProfile::first();
+        $cvEntries = CvEntry::active()->get()->groupBy('section_type');
 
-        return view('cv', array_merge($data, ['settings' => $settings]));
+        return view('cv', array_merge($data, [
+            'settings' => $settings,
+            'cvProfile' => $cvProfile,
+            'cvEntries' => $cvEntries,
+        ]));
     }
 
     public function switchLocale(string $locale): RedirectResponse

@@ -67,6 +67,9 @@
                 <a class="nav-link {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.testimonials.index') }}">
                     <i class="fa-solid fa-star me-2"></i>Testimonials
                 </a>
+                <a class="nav-link {{ request()->routeIs('admin.cv.*') ? 'active' : '' }}" href="{{ route('admin.cv.index') }}">
+                    <i class="fa-solid fa-id-badge me-2"></i>CV / Resume Manager
+                </a>
 
                 <div class="nav-section">AI & Client CRM</div>
                 <a class="nav-link {{ request()->routeIs('admin.knowledge.*') ? 'active' : '' }}" href="{{ route('admin.knowledge.index') }}">
