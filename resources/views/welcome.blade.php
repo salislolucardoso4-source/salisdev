@@ -543,6 +543,7 @@
                     <li class="nav-item"><a class="nav-link px-3" href="#expertise">{{ __('messages.nav_expertise') }}</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#portfolio">{{ __('messages.nav_portfolio') }}</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#tech-stack">{{ __('messages.nav_tech_stack') }}</a></li>
+                    <li class="nav-item"><a class="nav-link px-3" href="{{ route('blog.index') }}">{{ __('messages.nav_blog') }}</a></li>
                     <li class="nav-item"><a class="nav-link px-3" href="#contact">{{ __('messages.nav_contact') }}</a></li>
                 </ul>
 
@@ -891,6 +892,48 @@
     </section>
 
     <div class="section-divider"></div>
+
+    <!-- Latest Blog & Technical Insights -->
+    @if (isset($latestPosts) && $latestPosts->isNotEmpty())
+    <section id="blog" class="section-padding">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-5">
+                <div>
+                    <div class="eyebrow mb-3">{{ __('messages.blog_eyebrow') }}</div>
+                    <h2 class="display-6 fw-bold mb-2">{{ __('messages.blog_title') }}</h2>
+                    <p class="mb-0" style="max-width: 620px;">{{ __('messages.blog_subtitle') }}</p>
+                </div>
+                <a href="{{ route('blog.index') }}" class="btn btn-cyber-outline rounded-pill px-4">
+                    {{ __('messages.blog_all_articles') }} <i class="fa-solid fa-arrow-right ms-2 text-info"></i>
+                </a>
+            </div>
+
+            <div class="row g-4">
+                @foreach ($latestPosts as $post)
+                    <div class="col-md-6 col-lg-4">
+                        <article class="cyber-card h-100 p-4 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                <a href="{{ route('blog.index', ['category' => $post->category->slug]) }}" class="tech-badge text-decoration-none">
+                                    <i class="{{ $post->category->icon ?? 'fa-solid fa-code' }} me-1"></i>{{ $post->category->name }}
+                                </a>
+                                <span class="small font-mono text-secondary">{{ $post->read_time_minutes }} {{ __('messages.blog_min_read') }}</span>
+                            </div>
+                            <h3 class="h5 fw-bold mb-2">
+                                <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-white">{{ $post->title }}</a>
+                            </h3>
+                            <p class="small mb-4 flex-grow-1">{{ $post->excerpt }}</p>
+                            <a href="{{ route('blog.show', $post->slug) }}" class="small font-mono text-info text-decoration-none fw-semibold">
+                                {{ __('messages.blog_read_more') }} <i class="fa-solid fa-arrow-right ms-1"></i>
+                            </a>
+                        </article>
+                    </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider"></div>
+    @endif
 
     <!-- Direct Contact Section -->
     <section id="contact" class="section-padding">

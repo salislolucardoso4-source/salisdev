@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Middleware\SetLocale;
+use App\Models\BlogPost;
 use App\Models\ContactMessage;
 use App\Models\Portfolio;
 use Illuminate\Http\JsonResponse;
@@ -18,7 +19,14 @@ class HomeController extends Controller
             ->orderByDesc('is_featured')
             ->get();
 
-        return view('welcome', compact('portfolios'));
+        $latestPosts = BlogPost::with('category')
+            ->where('is_published', true)
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->take(3)
+            ->get();
+
+        return view('welcome', compact('portfolios', 'latestPosts'));
     }
 
     public function switchLocale(string $locale): RedirectResponse

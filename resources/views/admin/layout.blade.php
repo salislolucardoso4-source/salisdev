@@ -33,6 +33,12 @@
                 <a class="nav-link {{ request()->routeIs('admin.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.portfolios.index') }}">
                     <i class="fa-solid fa-layer-group me-2"></i>Portfolios
                 </a>
+                <a class="nav-link {{ request()->routeIs('admin.blog-categories.*') ? 'active' : '' }}" href="{{ route('admin.blog-categories.index') }}">
+                    <i class="fa-solid fa-tags me-2"></i>Blog Categories
+                </a>
+                <a class="nav-link {{ request()->routeIs('admin.blog-posts.*') ? 'active' : '' }}" href="{{ route('admin.blog-posts.index') }}">
+                    <i class="fa-solid fa-newspaper me-2"></i>Blog Posts
+                </a>
                 <a class="nav-link {{ request()->routeIs('admin.knowledge.*') ? 'active' : '' }}" href="{{ route('admin.knowledge.index') }}">
                     <i class="fa-solid fa-brain me-2"></i>AI Knowledge Base
                 </a>

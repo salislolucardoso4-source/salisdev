@@ -1,15 +1,20 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\BlogCategoryController;
+use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Admin\LeadManagementController;
 use App\Http\Controllers\Admin\PortfolioController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-// Public Portfolio & Localization
+// Public Portfolio, Blog & Localization
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 Route::get('/lang/{locale}', [HomeController::class, 'switchLocale'])->name('locale.switch');
 Route::post('/contact', [HomeController::class, 'storeContact'])
     ->middleware('throttle:10,1')
@@ -27,6 +32,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
+        Route::resource('blog-categories', BlogCategoryController::class)->except(['show']);
+        Route::resource('blog-posts', BlogPostController::class)->except(['show']);
         Route::resource('knowledge', KnowledgeBaseController::class)->except(['show']);
 
         Route::get('/leads', [LeadManagementController::class, 'leads'])->name('leads.index');

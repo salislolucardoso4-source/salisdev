@@ -127,5 +127,7 @@ class DatabaseSeeder extends Seeder
         foreach ($knowledge as $kb) {
             AiKnowledgeBase::updateOrCreate(['topic' => $kb['topic']], $kb);
         }
+
+        $this->call(BlogSeeder::class);
     }
 }
