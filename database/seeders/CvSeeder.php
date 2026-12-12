@@ -21,9 +21,9 @@ class CvSeeder extends Seeder
                 'phone' => '+670 7874 3386',
                 'email' => 'csnetworkingspecialist@gmail.com',
                 'website' => 'https://salisdev.com',
-                'years_experience' => '12+ Years',
+                'years_experience' => '20+ Years',
                 'countries_experience' => 'Timor-Leste & Indonesia',
-                'summary' => 'Results-driven IT Consultant, Full-Stack Software & Mobile Engineer (Android & iOS), AI Automation Architect, and Enterprise Network & Security Specialist with 12+ years of hands-on experience delivering mission-critical government, UN/INGO, enterprise, and academic platforms across Timor-Leste and Indonesia.',
+                'summary' => 'Results-driven IT Consultant, Full-Stack Software & Mobile Engineer (Android & iOS), AI Automation Architect, and Enterprise Network & Security Specialist with 20+ years of hands-on experience delivering mission-critical government, UN/INGO, enterprise, and academic platforms across Timor-Leste and Indonesia.',
                 'languages' => [
                     ['name' => 'Tetum', 'level' => '99% (Native / Fluent)'],
                     ['name' => 'Bahasa Indonesia', 'level' => '95% (Fluent)'],
@@ -84,7 +84,7 @@ class CvSeeder extends Seeder
         AiKnowledgeBase::updateOrCreate(
             ['topic' => 'Verified Career Experience, Education & Certifications'],
             [
-                'content' => 'Salistiao Alfaya Cardoso has 12+ years of experience across Timor-Leste and Indonesia. Key institutional engagements include: IT Consultant for Ministry of Commerce and Industry (MCI, 2025–Present), Web Developer for MCA-TL (2024–Present), IT Consultant for MDRHC-GATD (2023–Present), IT Consultant for UN-IOM (2022–Present — MIDAS migration system, 5 Border Control Posts servers/NAS, Police & Immigration cybersecurity training, ERP/Asset apps), MSSI (2022–2023), PLAN International & UNICEF (Spotlight Project & Hotline System), PRADET (2018–Present), Tobishima Corporation Japan (2018–2019), CCI-TL, Director ICT at UNITAL, Lecturer at UNITAL/IOB/IPDC, Cisco Network Administrator at Formulatrix Indonesia, and Network Administrator at SWCU. Education: Binus University, Columbia Engineering Coding Boot Camp (Full Stack), Institute of Data Singapore, SWCU Bachelor of ICT, IPDC. Certifications: Cisco CCNP, Cisco CyberOps Associate, Cisco CCNA, MikroTik, Linux, Oracle, and Microsoft. Languages: Tetum (99%), Indonesian (95%), English (90%), Portuguese (89%).',
+                'content' => 'Salistiao Alfaya Cardoso has 20+ years of experience across Timor-Leste and Indonesia. Key institutional engagements include: IT Consultant for Ministry of Commerce and Industry (MCI, 2025–Present), Web Developer for MCA-TL (2024–Present), IT Consultant for MDRHC-GATD (2023–Present), IT Consultant for UN-IOM (2022–Present — MIDAS migration system, 5 Border Control Posts servers/NAS, Police & Immigration cybersecurity training, ERP/Asset apps), MSSI (2022–2023), PLAN International & UNICEF (Spotlight Project & Hotline System), PRADET (2018–Present), Tobishima Corporation Japan (2018–2019), CCI-TL, Director ICT at UNITAL, Lecturer at UNITAL/IOB/IPDC, Cisco Network Administrator at Formulatrix Indonesia, and Network Administrator at SWCU. Education: Binus University, Columbia Engineering Coding Boot Camp (Full Stack), Institute of Data Singapore, SWCU Bachelor of ICT, IPDC. Certifications: Cisco CCNP, Cisco CyberOps Associate, Cisco CCNA, MikroTik, Linux, Oracle, and Microsoft. Languages: Tetum (99%), Indonesian (95%), English (90%), Portuguese (89%).',
                 'is_active' => true,
             ]
         );
