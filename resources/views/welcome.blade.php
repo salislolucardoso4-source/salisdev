@@ -1003,20 +1003,27 @@
             <div class="row g-4">
                 @foreach ($latestPosts as $post)
                     <div class="col-md-6 col-lg-4">
-                        <article class="cyber-card h-100 p-4 d-flex flex-column">
-                            <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-                                <a href="{{ route('blog.index', ['category' => $post->category->slug]) }}" class="tech-badge text-decoration-none">
-                                    <i class="{{ $post->category->icon ?? 'fa-solid fa-code' }} me-1"></i>{{ $post->category->name }}
+                        <article class="cyber-card h-100 d-flex flex-column overflow-hidden">
+                            @if ($post->cover_image)
+                                <a href="{{ route('blog.show', $post->slug) }}" class="d-block border-bottom border-info border-opacity-25">
+                                    <img src="{{ asset('storage/' . ltrim($post->cover_image, '/')) }}" alt="{{ $post->title }}" loading="lazy" class="w-100" style="height: 175px; object-fit: cover;">
                                 </a>
-                                <span class="small font-mono text-secondary">{{ $post->read_time_minutes }} {{ __('messages.blog_min_read') }}</span>
+                            @endif
+                            <div class="p-4 d-flex flex-column flex-grow-1">
+                                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                                    <a href="{{ route('blog.index', ['category' => $post->category->slug]) }}" class="tech-badge text-decoration-none">
+                                        <i class="{{ $post->category->icon ?? 'fa-solid fa-code' }} me-1"></i>{{ $post->category->name }}
+                                    </a>
+                                    <span class="small font-mono text-secondary">{{ $post->read_time_minutes }} {{ __('messages.blog_min_read') }}</span>
+                                </div>
+                                <h3 class="h5 fw-bold mb-2">
+                                    <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-white">{{ $post->title }}</a>
+                                </h3>
+                                <p class="small mb-4 flex-grow-1">{{ $post->excerpt }}</p>
+                                <a href="{{ route('blog.show', $post->slug) }}" class="small font-mono text-info text-decoration-none fw-semibold">
+                                    {{ __('messages.blog_read_more') }} <i class="fa-solid fa-arrow-right ms-1"></i>
+                                </a>
                             </div>
-                            <h3 class="h5 fw-bold mb-2">
-                                <a href="{{ route('blog.show', $post->slug) }}" class="text-decoration-none text-white">{{ $post->title }}</a>
-                            </h3>
-                            <p class="small mb-4 flex-grow-1">{{ $post->excerpt }}</p>
-                            <a href="{{ route('blog.show', $post->slug) }}" class="small font-mono text-info text-decoration-none fw-semibold">
-                                {{ __('messages.blog_read_more') }} <i class="fa-solid fa-arrow-right ms-1"></i>
-                            </a>
                         </article>
                     </div>
                 @endforeach
