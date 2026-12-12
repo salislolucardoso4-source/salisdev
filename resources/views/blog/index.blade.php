@@ -44,7 +44,8 @@
                 <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="38" style="width: auto;">
                 <span class="fs-5">Salis<span style="color: var(--accent-cyan);">Dev</span></span>
             </a>
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                @include('partials.top-social-bar')
                 <a href="{{ route('home') }}" class="btn btn-sm btn-cyber-outline">
                     <i class="fa-solid fa-arrow-left me-1"></i>Home
                 </a>

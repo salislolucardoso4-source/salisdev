@@ -562,6 +562,8 @@
                 </ul>
 
                 <div class="d-flex align-items-center gap-2 flex-wrap">
+                    @include('partials.top-social-bar')
+
                     <!-- Quad-lingual Switcher with Crisp SVG Flags -->
                     <div class="dropdown">
                         <button class="btn btn-sm btn-cyber-outline dropdown-toggle font-mono d-inline-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">

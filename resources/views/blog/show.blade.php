@@ -5,6 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $post->meta_title ?: $post->title }} — SalisDev Blog</title>
     <meta name="description" content="{{ $post->meta_description ?: $post->excerpt }}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="{{ $post->meta_title ?: $post->title }}">
+    <meta property="og:description" content="{{ $post->meta_description ?: $post->excerpt }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    @if ($post->cover_image)
+        <meta property="og:image" content="{{ asset('storage/' . ltrim($post->cover_image, '/')) }}">
+    @endif
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/atom-one-dark.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,7 +42,8 @@
                 <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="38" style="width: auto;">
                 <span class="fs-5">Salis<span style="color: #06B6D4;">Dev</span></span>
             </a>
-            <div class="d-flex gap-2">
+            <div class="d-flex align-items-center gap-2 flex-wrap">
+                @include('partials.top-social-bar')
                 <a href="{{ route('blog.index') }}" class="btn btn-sm btn-cyber-outline">
                     <i class="fa-solid fa-arrow-left me-1"></i>{{ __('messages.blog_all_articles') }}
                 </a>
@@ -74,6 +83,56 @@
                         @foreach ($post->tags as $tag)
                             <span class="tech-badge">#{{ $tag }}</span>
                         @endforeach
+                    </div>
+                @endif
+
+                <!-- Configurable Social Share Bar -->
+                @php
+                    $shareCfg = \App\Models\SiteSetting::allCached();
+                    $shareEnabled = ($shareCfg['blog_share_enabled'] ?? '1') === '1';
+                    $shareUrl = urlencode(url()->current());
+                    $shareTitle = urlencode($post->title);
+                @endphp
+                @if ($shareEnabled)
+                    <div class="mt-4 pt-4 border-top border-secondary border-opacity-25">
+                        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+                            <div class="small font-mono text-info text-uppercase">
+                                <i class="fa-solid fa-share-nodes me-2"></i>Share This Article
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                @if (($shareCfg['blog_share_whatsapp'] ?? '1') === '1')
+                                    <a href="https://wa.me/?text={{ $shareTitle }}%20{{ $shareUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-success">
+                                        <i class="fa-brands fa-whatsapp me-1"></i>WhatsApp
+                                    </a>
+                                @endif
+                                @if (($shareCfg['blog_share_facebook'] ?? '1') === '1')
+                                    <a href="https://www.facebook.com/sharer/sharer.php?u={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary">
+                                        <i class="fa-brands fa-facebook-f me-1"></i>Facebook
+                                    </a>
+                                @endif
+                                @if (($shareCfg['blog_share_x'] ?? '1') === '1')
+                                    <a href="https://twitter.com/intent/tweet?text={{ $shareTitle }}&url={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-light">
+                                        <i class="fa-brands fa-x-twitter me-1"></i>X
+                                    </a>
+                                @endif
+                                @if (($shareCfg['blog_share_linkedin'] ?? '1') === '1')
+                                    <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ $shareUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info">
+                                        <i class="fa-brands fa-linkedin-in me-1"></i>LinkedIn
+                                    </a>
+                                @endif
+                                @if (($shareCfg['blog_share_telegram'] ?? '1') === '1')
+                                    <a href="https://t.me/share/url?url={{ $shareUrl }}&text={{ $shareTitle }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-info">
+                                        <i class="fa-brands fa-telegram me-1"></i>Telegram
+                                    </a>
+                                @endif
+                                @if (($shareCfg['blog_share_copy'] ?? '1') === '1')
+                                    <button type="button" id="copyArticleLinkBtn" class="btn btn-sm btn-cyber-outline"
+                                            onclick="navigator.clipboard.writeText(window.location.href).then(() => { this.innerHTML = '<i class=\'fa-solid fa-check me-1 text-success\'></i>Copied!'; setTimeout(() => { this.innerHTML = '<i class=\'fa-regular fa-copy me-1\'></i>Copy Link'; }, 2000); })">
+                                        <i class="fa-regular fa-copy me-1"></i>Copy Link
+                                    </button>
+                                @endif
+                            </div>
+                        </div>
                     </div>
                 @endif
 
