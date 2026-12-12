@@ -42,6 +42,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::patch('/sliders/{slider}/toggle', [HeroSliderController::class, 'toggle'])->name('sliders.toggle');
         Route::patch('/sliders/{slider}/move', [HeroSliderController::class, 'move'])->name('sliders.move');
 
+        Route::redirect('/service', '/admin/services');
         Route::resource('services', ServicePillarController::class)->except(['show']);
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('blog-categories', BlogCategoryController::class)->except(['show']);
