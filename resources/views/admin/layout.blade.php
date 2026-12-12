@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') — Salisdev Admin</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <style>
@@ -21,10 +22,8 @@
         <!-- Sidebar -->
         <aside class="sidebar p-3 d-none d-lg-flex flex-column">
             <a href="{{ route('admin.dashboard') }}" class="d-flex align-items-center gap-2 text-decoration-none text-white fw-bold fs-5 mb-4 px-2">
-                <span class="rounded-2 d-inline-flex align-items-center justify-content-center" style="width: 32px; height: 32px; background: linear-gradient(135deg, #06B6D4, #3B82F6); color: #030712;">
-                    <i class="fa-solid fa-terminal"></i>
-                </span>
-                Salis<span class="text-info">dev</span>
+                <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="34" style="width: auto;">
+                Salis<span class="text-info">Dev</span>
             </a>
 
             <nav class="nav flex-column flex-grow-1">

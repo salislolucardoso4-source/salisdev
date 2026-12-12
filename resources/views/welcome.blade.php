@@ -110,6 +110,7 @@
     <meta property="og:description" content="Personal portfolio & AI Assistant of Salistiao Alfaya Cardoso in Dili, Timor-Leste.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://salisdev.com">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -512,11 +513,8 @@
     <nav class="navbar navbar-expand-lg navbar-dark fixed-top cyber-nav py-3">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#top">
-                <span class="d-inline-flex align-items-center justify-content-center rounded-3"
-                      style="width: 36px; height: 36px; background: linear-gradient(135deg, #06B6D4, #3B82F6); color: #030712;">
-                    <i class="fa-solid fa-terminal"></i>
-                </span>
-                <span class="fs-5 tracking-tight">Salis<span style="color: var(--accent-cyan);">dev</span></span>
+                <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="40" style="width: auto; filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.35));">
+                <span class="fs-5 tracking-tight">Salis<span style="color: var(--accent-cyan);">Dev</span></span>
             </a>
 
             <button class="navbar-toggler border-secondary" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-label="Toggle navigation">
@@ -968,9 +966,10 @@
     <!-- Footer -->
     <footer class="py-4 border-top border-secondary border-opacity-25">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 small">
-            <div>
-                <span class="fw-bold text-white">Salis<span class="text-info">dev</span></span>
-                <span class="ms-2">&copy; {{ date('Y') }} Salistiao Alfaya Cardoso. {{ __('messages.footer_rights') }}</span>
+            <div class="d-flex align-items-center gap-2">
+                <img src="{{ asset('images/salisdev-logo-icon.png') }}" alt="SalisDev Logo" height="26" style="width: auto;">
+                <span class="fw-bold text-white">Salis<span class="text-info">Dev</span></span>
+                <span class="ms-1">&copy; {{ date('Y') }} Salistiao Alfaya Cardoso. {{ __('messages.footer_rights') }}</span>
             </div>
             <div class="d-flex align-items-center gap-3">
                 <a href="https://github.com/salislolucardoso4-source" target="_blank" rel="noopener noreferrer" class="text-secondary text-decoration-none"><i class="fa-brands fa-github me-1"></i>GitHub</a>

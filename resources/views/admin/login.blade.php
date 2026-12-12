@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login — Salisdev</title>
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
     <style>
@@ -15,10 +16,7 @@
 <body class="p-3">
     <div class="login-card p-4 p-md-5 shadow-lg">
         <div class="text-center mb-4">
-            <span class="d-inline-flex align-items-center justify-content-center rounded-3 mb-3" style="width: 48px; height: 48px; background: linear-gradient(135deg, #06B6D4, #3B82F6); color: #030712;">
-                <i class="fa-solid fa-shield-halved fs-4"></i>
-            </span>
-            <h1 class="h4 fw-bold text-white mb-1">Salis<span class="text-info">dev</span> CMS</h1>
+            <img src="{{ asset('images/salisdev-logo-full.png') }}" alt="SalisDev Logo" height="105" class="mb-2" style="width: auto; filter: drop-shadow(0 0 12px rgba(6, 182, 212, 0.3));">
             <p class="small text-secondary mb-0">Sign in to manage Portfolios, AI Knowledge & Leads</p>
         </div>
 
