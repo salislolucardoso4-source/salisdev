@@ -745,12 +745,12 @@
                     <div class="cyber-card h-100 p-4">
                         <div class="font-mono small text-info mb-3"><i class="fa-solid fa-lock me-2"></i>NETWORK & SECURITY</div>
                         <div class="d-flex flex-wrap gap-2">
-                            <span class="tech-badge">MikroTik RouterOS</span>
+                            <span class="tech-badge">Fortinet</span>
+                            <span class="tech-badge">Cloudflare Zero Trust</span>
                             <span class="tech-badge">Cisco IOS</span>
-                            <span class="tech-badge">VLAN / BGP / OSPF</span>
+                            <span class="tech-badge">MikroTik RouterOS</span>
                             <span class="tech-badge">ZKTeco Biometrics</span>
                             <span class="tech-badge">OWASP Top 10</span>
-                            <span class="tech-badge">WAF & SSL/TLS</span>
                         </div>
                     </div>
                 </div>

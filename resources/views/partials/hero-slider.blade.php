@@ -94,7 +94,7 @@
                                     </div>
                                     <div class="col-4">
                                         <div class="fs-5 fw-bold text-white font-mono">NetSec</div>
-                                        <div class="small text-secondary">MikroTik • OWASP</div>
+                                        <div class="small text-secondary">Fortinet • Cloudflare • Cisco</div>
                                     </div>
                                 </div>
                             </div>
@@ -116,8 +116,8 @@
                                         <pre class="text-secondary mb-3 p-3 rounded-3" style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(6, 182, 212, 0.16); overflow-x: auto;">{
   "mobile": ["Flutter", "Kotlin", "Swift"],
   "ai": ["AI Models &amp; LLMs", "n8n", "RAG"],
-  "network": ["MikroTik", "Cisco", "ZKTeco"],
-  "security": ["OWASP", "Linux", "WAF/SSL"],
+  "network": ["Fortinet", "Cisco", "MikroTik"],
+  "security": ["Cloudflare", "OWASP", "WAF/SSL"],
   "location": "Dili, Timor-Leste"
 }</pre>
 
