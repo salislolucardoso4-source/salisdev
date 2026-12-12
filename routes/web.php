@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BlogCategoryController;
 use App\Http\Controllers\Admin\BlogPostController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HeroSliderController;
 use App\Http\Controllers\Admin\KnowledgeBaseController;
 use App\Http\Controllers\Admin\LeadManagementController;
 use App\Http\Controllers\Admin\MediaAuditController;
@@ -35,6 +36,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+        Route::resource('sliders', HeroSliderController::class)->except(['show']);
+        Route::patch('/sliders/{slider}/toggle', [HeroSliderController::class, 'toggle'])->name('sliders.toggle');
+        Route::patch('/sliders/{slider}/move', [HeroSliderController::class, 'move'])->name('sliders.move');
 
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('blog-categories', BlogCategoryController::class)->except(['show']);

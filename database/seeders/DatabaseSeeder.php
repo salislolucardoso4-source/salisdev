@@ -131,6 +131,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             BlogSeeder::class,
             EnterpriseUpgradeSeeder::class,
+            HeroSliderSeeder::class,
         ]);
     }
 }

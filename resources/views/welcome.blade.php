@@ -147,9 +147,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5.3 + FontAwesome 6 -->
+    <!-- Bootstrap 5.3 + FontAwesome 6 + Swiper 11 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
@@ -591,88 +592,8 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="top" class="hero-section">
-        <canvas id="network-canvas" aria-hidden="true"></canvas>
-        <div class="hero-glow" aria-hidden="true"></div>
-
-        <div class="container position-relative" style="z-index: 2;">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-7">
-                    <div class="eyebrow mb-4">
-                        <span class="rounded-circle d-inline-block" style="width: 8px; height: 8px; background: #06B6D4; box-shadow: 0 0 10px #06B6D4;"></span>
-                        {{ __('messages.hero_badge') }}
-                    </div>
-
-                    <h1 class="display-4 fw-bold mb-4 lh-sm">
-                        {{ __('messages.hero_title_1') }}
-                        <span class="text-gradient">{{ __('messages.hero_title_highlight') }}</span>
-                        {{ __('messages.hero_title_2') }}
-                    </h1>
-
-                    <p class="lead mb-4" style="color: #CBD5E1; max-width: 620px;">
-                        {{ __('messages.hero_subtitle') }}
-                    </p>
-
-                    <div class="d-flex flex-wrap gap-3 mb-5">
-                        <a href="#portfolio" class="btn btn-cyber btn-lg px-4 py-3 rounded-3">
-                            <i class="fa-solid fa-layer-group me-2"></i>{{ __('messages.hero_cta_portfolio') }}
-                        </a>
-                        <button type="button" class="btn btn-cyber-outline btn-lg px-4 py-3 rounded-3" @click="openChat()">
-                            <i class="fa-solid fa-robot me-2 text-info"></i>{{ __('messages.hero_cta_ai') }}
-                        </button>
-                    </div>
-
-                    <div class="row g-3 pt-2 border-top border-secondary border-opacity-25">
-                        <div class="col-4">
-                            <div class="fs-4 fw-bold text-white font-mono">Android & iOS</div>
-                            <div class="small text-secondary">Flutter • Kotlin • Swift</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="fs-4 fw-bold text-white font-mono">Gemini AI</div>
-                            <div class="small text-secondary">RAG • Automation</div>
-                        </div>
-                        <div class="col-4">
-                            <div class="fs-4 fw-bold text-white font-mono">NetSec</div>
-                            <div class="small text-secondary">MikroTik • OWASP</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Interactive Terminal Architecture Card -->
-                <div class="col-lg-5">
-                    <div class="terminal-window">
-                        <div class="terminal-bar">
-                            <span class="terminal-dot bg-danger"></span>
-                            <span class="terminal-dot bg-warning"></span>
-                            <span class="terminal-dot bg-success"></span>
-                            <span class="ms-2 small font-mono text-secondary">salisdev@dili-tl: ~/architecture</span>
-                        </div>
-                        <div class="p-4 font-mono small" style="line-height: 1.8;">
-                            <div class="text-info">$ whoami</div>
-                            <div class="text-light mb-2">Salistiao Alfaya Cardoso — Lead Systems Architect</div>
-
-                            <div class="text-info">$ cat /etc/salisdev/capabilities.json</div>
-                            <pre class="text-secondary mb-3 p-3 rounded-3" style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(6, 182, 212, 0.16); overflow-x: auto;">{
-  "mobile": ["Flutter", "Kotlin", "Swift"],
-  "ai": ["Gemini 2.5 Flash", "RAG", "Agents"],
-  "network": ["MikroTik", "Cisco", "ZKTeco"],
-  "security": ["OWASP", "Linux", "WAF/SSL"],
-  "location": "Dili, Timor-Leste"
-}</pre>
-
-                            <div class="d-flex align-items-center justify-content-between pt-2 border-top border-secondary border-opacity-25">
-                                <span class="text-success"><i class="fa-solid fa-circle-check me-1"></i> AI Assistant Ready</span>
-                                <button type="button" class="btn btn-sm btn-cyber-outline font-mono" @click="openChat('Tell me about Salistiao and his top projects')">
-                                    run ./ask-ai
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
+    <!-- Interactive Revolution-Style Hero Slider (Swiper.js v11) -->
+    @include('partials.hero-slider')
 
     <div class="section-divider"></div>
 
@@ -1433,8 +1354,9 @@
         <i class="fa-solid fa-xmark" x-show="chatOpen" x-cloak></i>
     </button>
 
-    <!-- Bootstrap JS -->
+    <!-- Bootstrap & Swiper 11 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- Alpine App Logic & Interactive Network Canvas -->
     <script>
@@ -1457,6 +1379,25 @@
                 requestProposal(tierName) {
                     this.contactForm.subject = 'Proposal Request: ' + tierName;
                     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                },
+
+                triggerSlideAction(action, link, param) {
+                    if (action === 'filter_portfolio') {
+                        this.activeCategory = param || 'all';
+                        document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    }
+                    if (action === 'open_ai') {
+                        this.openChat(param || null);
+                        return;
+                    }
+                    if (link) {
+                        if (link.startsWith('#')) {
+                            document.querySelector(link)?.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            window.location.href = link;
+                        }
+                    }
                 },
 
                 // Contact Form

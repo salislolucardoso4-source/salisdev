@@ -46,6 +46,9 @@
                 </a>
 
                 <div class="nav-section">Content CMS</div>
+                <a class="nav-link {{ request()->routeIs('admin.sliders.*') ? 'active' : '' }}" href="{{ route('admin.sliders.index') }}">
+                    <i class="fa-solid fa-images me-2"></i>Hero Sliders
+                </a>
                 <a class="nav-link {{ request()->routeIs('admin.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.portfolios.index') }}">
                     <i class="fa-solid fa-layer-group me-2"></i>Portfolios
                 </a>
