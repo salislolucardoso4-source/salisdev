@@ -733,7 +733,8 @@
                         <div class="d-flex flex-wrap gap-2">
                             <span class="tech-badge">Laravel 12</span>
                             <span class="tech-badge">PHP 8.3/8.4</span>
-                            <span class="tech-badge">Gemini 2.5 API</span>
+                            <span class="tech-badge">AI Models &amp; LLMs</span>
+                            <span class="tech-badge">n8n Automation</span>
                             <span class="tech-badge">RAG Pipelines</span>
                             <span class="tech-badge">Python</span>
                             <span class="tech-badge">MySQL 8 / MariaDB</span>

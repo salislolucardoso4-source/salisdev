@@ -89,8 +89,8 @@
                                         <div class="small text-secondary">Flutter • Kotlin • Swift</div>
                                     </div>
                                     <div class="col-4">
-                                        <div class="fs-5 fw-bold text-white font-mono">Gemini AI</div>
-                                        <div class="small text-secondary">RAG • Automation</div>
+                                        <div class="fs-5 fw-bold text-white font-mono">AI Model &amp; LLM</div>
+                                        <div class="small text-secondary">n8n • RAG • Automation</div>
                                     </div>
                                     <div class="col-4">
                                         <div class="fs-5 fw-bold text-white font-mono">NetSec</div>
@@ -115,7 +115,7 @@
                                         <div class="text-info">$ cat /etc/salisdev/capabilities.json</div>
                                         <pre class="text-secondary mb-3 p-3 rounded-3" style="background: rgba(17, 24, 39, 0.9); border: 1px solid rgba(6, 182, 212, 0.16); overflow-x: auto;">{
   "mobile": ["Flutter", "Kotlin", "Swift"],
-  "ai": ["Gemini AI", "RAG", "Agents"],
+  "ai": ["AI Models &amp; LLMs", "n8n", "RAG"],
   "network": ["MikroTik", "Cisco", "ZKTeco"],
   "security": ["OWASP", "Linux", "WAF/SSL"],
   "location": "Dili, Timor-Leste"
