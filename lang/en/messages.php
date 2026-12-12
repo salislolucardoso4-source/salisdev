@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'nav_expertise' => 'Expertise',
+    'nav_expertise' => 'Services',
     'nav_portfolio' => 'Portfolio',
     'nav_tech_stack' => 'Tech Stack',
     'nav_blog' => 'Blog',

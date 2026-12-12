@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'nav_expertise' => 'Especialidades',
+    'nav_expertise' => 'Serviços',
     'nav_portfolio' => 'Portfólio',
     'nav_tech_stack' => 'Tecnologias',
     'nav_blog' => 'Blog',

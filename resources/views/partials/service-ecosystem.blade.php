@@ -87,29 +87,10 @@
                 @php
                     $tag = strtoupper($pillar->pillar_tag ?? 'BUILD');
                     $st = $pillarStyles[$tag] ?? $pillarStyles['BUILD'];
-                    // Use localized copy for non-English visitors when matching canonical slugs
-                    $title = $pillar->title;
-                    $subtitle = $pillar->subtitle;
-                    $desc = $pillar->description;
-                    $ctaText = $pillar->cta_text;
-                    if ($locale !== 'en') {
-                        if ($tag === 'BUILD') {
-                            $title = __('messages.pillar_build_title');
-                            $subtitle = __('messages.pillar_build_sub');
-                            $desc = __('messages.pillar_build_desc');
-                            $ctaText = __('messages.pillar_build_cta');
-                        } elseif ($tag === 'RUN') {
-                            $title = __('messages.pillar_run_title');
-                            $subtitle = __('messages.pillar_run_sub');
-                            $desc = __('messages.pillar_run_desc');
-                            $ctaText = __('messages.pillar_run_cta');
-                        } elseif ($tag === 'SECURE') {
-                            $title = __('messages.pillar_secure_title');
-                            $subtitle = __('messages.pillar_secure_sub');
-                            $desc = __('messages.pillar_secure_desc');
-                            $ctaText = __('messages.pillar_secure_cta');
-                        }
-                    }
+                    $title = method_exists($pillar, 'localized') ? $pillar->localized('title', $locale) : $pillar->title;
+                    $subtitle = method_exists($pillar, 'localized') ? $pillar->localized('subtitle', $locale) : $pillar->subtitle;
+                    $desc = method_exists($pillar, 'localized') ? $pillar->localized('description', $locale) : $pillar->description;
+                    $ctaText = method_exists($pillar, 'localized') ? $pillar->localized('cta_text', $locale) : $pillar->cta_text;
                 @endphp
                 <div class="col-lg-4">
                     <div class="cyber-card h-100 p-4 d-flex flex-column position-relative" style="border-color: {{ $st['border'] }};">

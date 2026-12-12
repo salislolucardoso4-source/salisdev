@@ -38,6 +38,7 @@ class ServicePillarController extends Controller
         $data = $this->validatePillar($request);
         $data['slug'] = $this->uniqueSlug($data['title']);
         $data['capabilities'] = $this->parseLines($request->input('capabilities_lines', ''));
+        $data['translations'] = $this->parseTranslations($request);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
@@ -57,6 +58,7 @@ class ServicePillarController extends Controller
     {
         $data = $this->validatePillar($request);
         $data['capabilities'] = $this->parseLines($request->input('capabilities_lines', ''));
+        $data['translations'] = $this->parseTranslations($request);
         $data['is_active'] = $request->boolean('is_active');
         $data['sort_order'] = $data['sort_order'] ?? 0;
 
@@ -95,6 +97,21 @@ class ServicePillarController extends Controller
     protected function parseLines(string $text): array
     {
         return array_values(array_filter(array_map('trim', preg_split('/\r\n|\r|\n/', $text))));
+    }
+
+    protected function parseTranslations(Request $request): array
+    {
+        $raw = $request->input('translations', []);
+        $clean = [];
+        foreach (['tet', 'pt', 'id'] as $loc) {
+            $clean[$loc] = [
+                'title' => trim((string) data_get($raw, "{$loc}.title", '')),
+                'subtitle' => trim((string) data_get($raw, "{$loc}.subtitle", '')),
+                'description' => trim((string) data_get($raw, "{$loc}.description", '')),
+                'cta_text' => trim((string) data_get($raw, "{$loc}.cta_text", '')),
+            ];
+        }
+        return $clean;
     }
 
     protected function uniqueSlug(string $title): string
